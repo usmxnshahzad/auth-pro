@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 const DUMMY_USERS = [
   { email: "jane.doe@gmail.com",   password: "user123",  firstName: "Jane",  lastName: "Doe",   phone: "+1 234 567 8900" },
   { email: "mark.smith@gmail.com", password: "pass456",  firstName: "Mark",  lastName: "Smith", phone: "+1 987 654 3210" },
@@ -121,3 +122,27 @@ const api = {
 };
 
 export default api;
+=======
+import axios from "axios";
+
+const BASE_URL = "http://localhost:5000/api"; // change port to match your backend
+
+const api = {
+  userRegister: async (formData) => {
+    const res = await axios.post(`${BASE_URL}/user/register`, formData);
+    return res.data;
+  },
+
+  userLogin: async (formData) => {
+    const res = await axios.post(`${BASE_URL}/user/login`, formData);
+    return res.data;
+  },
+
+  adminLogin: async (formData) => {
+    const res = await axios.post(`${BASE_URL}/admin/login`, formData);
+    return res.data;
+  },
+};
+
+export default api;
+>>>>>>> 263b55c7efeb4eee1dfb80bd9cf983683aeb455e
