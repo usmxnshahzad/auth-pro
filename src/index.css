@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Root & Background ── */
+.auth-root {
+  min-height: 100vh;
+  background: #080810;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+.auth-root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 800px 600px at 10% 20%, rgba(0,210,255,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 500px at 90% 80%, rgba(255,80,120,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+.auth-grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* ── Card ── */
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 20px;
+  background: rgba(14,14,24,0.95);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 48px 40px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  animation: slideUp 0.5s cubic-bezier(0.23,1,0.32,1) forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.auth-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: rgba(255,255,255,0.25);
+  text-align: center;
+  margin-bottom: 36px;
+}
+.auth-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 38px;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.auth-subtitle {
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+
+/* ── Role Buttons ── */
+.role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.role-btn {
+  padding: 28px 20px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.25s ease;
+  color: rgba(255,255,255,0.5);
+}
+.role-btn:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff; transform: translateY(-2px); }
+.role-btn.user-btn:hover { border-color: rgba(0,210,255,0.5); background: rgba(0,210,255,0.07); color: #00d2ff; box-shadow: 0 0 30px rgba(0,210,255,0.1); }
+.role-btn.admin-btn:hover { border-color: rgba(255,80,120,0.5); background: rgba(255,80,120,0.07); color: #ff5078; box-shadow: 0 0 30px rgba(255,80,120,0.1); }
+.role-icon { font-size: 32px; margin-bottom: 10px; display: block; transition: transform 0.25s ease; }
+.role-btn:hover .role-icon { transform: scale(1.15); }
+.role-label { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.1em; display: block; margin-bottom: 4px; }
+.role-desc { font-size: 11px; opacity: 0.6; font-weight: 300; }
+
+/* ── Form ── */
+.form-section { animation: fadeIn 0.4s ease forwards; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.tab-row { display: flex; background: rgba(255,255,255,0.04); border-radius: 10px; padding: 4px; margin-bottom: 28px; gap: 4px; }
+.tab-btn { flex: 1; padding: 10px; border: none; border-radius: 7px; background: transparent; color: rgba(255,255,255,0.4); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s ease; }
+.tab-btn.active { background: rgba(255,255,255,0.1); color: #fff; }
+.tab-btn.user-tab.active { background: rgba(0,210,255,0.15); color: #00d2ff; }
+.tab-btn.admin-tab.active { background: rgba(255,80,120,0.15); color: #ff5078; }
+
+.field-group { margin-bottom: 16px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-label { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 8px; }
+.field-input { width: 100%; padding: 13px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; color: #fff; font-family: 'Outfit', sans-serif; font-size: 14px; outline: none; transition: all 0.2s ease; }
+.field-input::placeholder { color: rgba(255,255,255,0.2); }
+.field-input:focus { border-color: rgba(0,210,255,0.4); background: rgba(0,210,255,0.04); box-shadow: 0 0 0 3px rgba(0,210,255,0.08); }
+.admin-mode .field-input:focus { border-color: rgba(255,80,120,0.4); background: rgba(255,80,120,0.04); box-shadow: 0 0 0 3px rgba(255,80,120,0.08); }
+
+.submit-btn { width: 100%; padding: 15px; border: none; border-radius: 12px; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.12em; cursor: pointer; margin-top: 24px; transition: all 0.25s ease; }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.submit-btn.user-submit { background: linear-gradient(135deg, #00d2ff 0%, #0099bb 100%); color: #000; box-shadow: 0 8px 24px rgba(0,210,255,0.3); }
+.submit-btn.user-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,210,255,0.4); }
+.submit-btn.admin-submit { background: linear-gradient(135deg, #ff5078 0%, #cc2244 100%); color: #fff; box-shadow: 0 8px 24px rgba(255,80,120,0.3); }
+.submit-btn.admin-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,80,120,0.4); }
+
+.back-link { display: block; text-align: center; margin-top: 20px; font-size: 12px; color: rgba(255,255,255,0.3); cursor: pointer; letter-spacing: 0.05em; transition: color 0.2s; }
+.back-link:hover { color: rgba(255,255,255,0.6); }
+
+.error-msg { background: rgba(255,77,109,0.12); border: 1px solid rgba(255,77,109,0.3); color: #ff4d6d; border-radius: 8px; padding: 10px 14px; font-size: 12.5px; margin-bottom: 16px; }
+.success-msg { background: rgba(0,210,100,0.1); border: 1px solid rgba(0,210,100,0.3); color: #00d264; border-radius: 8px; padding: 10px 14px; font-size: 12.5px; margin-bottom: 16px; text-align: center; }
+.badge { display: flex; align-items: center; gap: 5px; background: rgba(255,80,120,0.1); border: 1px solid rgba(255,80,120,0.2); color: #ff5078; border-radius: 6px; padding: 4px 10px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; width: fit-content; margin: 0 auto 24px; }
+
+
+
